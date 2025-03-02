@@ -31,7 +31,8 @@ auto constexpr data = std::to_array(R"(
       "postcode": "123456"
       "country": "england"
     },
-    "native": true
+    "native": true,
+    "id": null
 }
 )");
 auto constexpr name           = ctf::read_json<data>.at_key<"name">;   // std::string_view{"john smith"}
