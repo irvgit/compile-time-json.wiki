@@ -39,7 +39,7 @@ auto constexpr name           = ctf::read_json<data>.at_key<"name">;   // std::s
 auto constexpr age            = ctf::read_json<data>.at_key<"age">;    // std::uintmax_t{25}
 auto constexpr native         = ctf::read_json<data>.at_key<"native">; // bool{true}
 auto constexpr id             = ctf::read_json<data>.at_key<"id">;     // std::nullptr_t{nullptr}
-auto constexpr address_line_2 = ctf::read_json<data>.at_key<"address">.at_key<"address_line">.at_idx<1>; //std::string_view{"apartment 5"}
+auto constexpr address_line_2 = ctf::read_json<data>.at_key<"address">.at_key<"address_line">.at_idx<1>; // std::string_view{"apartment 5"}
 ```
 
 # Motivation
@@ -47,8 +47,8 @@ With C23's `#embed` feature providing compile-time binary resource inclusion, us
 
 This means that you can reflect, assert, and condition based on your environment at compile-time.
 ```cpp
-constexpr std::uint8_t data[] = {
+constexpr char data[] = {
     #embed ".vscode/tasks.json"
 };
-static_assert(ctf::read_json<std::to_array(data)>.at_key<"tasks">.at_idx<0>.at_key<"label"> == "my_build_task"sv, "compiling with wrong build task");
+static_assert(ctf::read_json<data>.at_key<"tasks">.at_idx<0>.at_key<"label"> == "my_build_task"sv, "compiling with wrong build task");
 ```
