@@ -35,11 +35,11 @@ auto constexpr data = std::to_array(R"(
     "id": null
 }
 )");
-auto constexpr name           = ctf::read_json<data>.at_key<"name">;   // std::string_view{"john smith"}
+auto constexpr name           = ctf::read_json<data>.at_key<"name">;   // std::array<char, 4>{"john smith"}
 auto constexpr age            = ctf::read_json<data>.at_key<"age">;    // std::uintmax_t{25}
 auto constexpr native         = ctf::read_json<data>.at_key<"native">; // bool{true}
 auto constexpr id             = ctf::read_json<data>.at_key<"id">;     // std::nullptr_t{nullptr}
-auto constexpr address_line_2 = ctf::read_json<data>.at_key<"address">.at_key<"address_line">.at_idx<1>; // std::string_view{"apartment 5"}
+auto constexpr address_line_2 = ctf::read_json<data>.at_key<"address">.at_key<"address_line">.at_idx<1>; // std::array<char, 7>{"apartment 5"}
 ```
 
 # Motivation
