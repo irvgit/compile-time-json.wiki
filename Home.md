@@ -4,17 +4,6 @@ Welcome to the compile-time-json wiki!
 # About
 This library provides compile-time json parsing with callsite-level errors/restraints.
 
-This library is:
-- Single header only
-- No external dependency
-- Lightweight
-- Portable
-- Tiny (< 200 loc)
-- Entirely constexpr
-- Free from any namespace/ADL polution
-- Free from any preprocessor, codegen, or hacks.
-- Free from any nested errors (everything is strictly restraint)
-
 # Example
 ```cpp
 auto constexpr data = std::to_array(R"(
